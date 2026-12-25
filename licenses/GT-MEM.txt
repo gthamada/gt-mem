@@ -1,4 +1,5 @@
 GT-MEM's own changes, launcher, installer and documentation
+The GT-MEM authors: I. Hamada, Gene Treat (https://genetreat.health)
 
 The MIT License
 

@@ -1,5 +1,7 @@
 # GeneTreat MEM (GT-MEM)
 
+By **I. Hamada**, [Gene Treat](https://genetreat.health)
+
 A faster short-read aligner for Linux, based on [bwa-mem3](https://github.com/fg-labs/bwa-mem3) v0.19.0. In every test we ran, its alignments were identical to bwa-mem3's.
 
 On a 40.9-million-pair human exome with 8 threads, GT-MEM 2.1 took **203 seconds; bwa-mem3 v0.19.0 took 265**. The price is memory: 17.6 GiB instead of 12.1 GiB.
@@ -61,10 +63,10 @@ We have not timed GT-MEM on Intel processors.
 
 ## Credits and license
 
-GT-MEM is an independent project. It is not made or endorsed by the authors of bwa-mem3, bwa-mem2 or BWA, whose work it is built on. bwa-mem3 is by Fulcrum Genomics; bwa-mem2 is by Intel and Heng Li.
+GT-MEM is written by I. Hamada at [Gene Treat](https://genetreat.health). It is an independent project, not made or endorsed by the authors of bwa-mem3, bwa-mem2 or BWA, whose work it is built on. bwa-mem3 is by Fulcrum Genomics; bwa-mem2 is by Intel and Heng Li.
 
 GT-MEM is under the [MIT license](LICENSE), like bwa-mem3. The program also includes other open-source components, listed in [NOTICE.txt](NOTICE.txt), with their terms in [licenses](licenses).
 
-If you use GT-MEM in published work, cite the bwa-mem2 paper, as bwa-mem3 asks, and name the GT-MEM version:
+If you use GT-MEM in published work, cite the bwa-mem2 paper, as bwa-mem3 asks, and name GT-MEM and its version (for example, "GT-MEM 2.1.1, I. Hamada, Gene Treat"):
 
 > Vasimuddin Md, Sanchit Misra, Heng Li, Srinivas Aluru. *Efficient Architecture-Aware Acceleration of BWA-MEM for Multicore Systems.* IEEE IPDPS 2019. [doi:10.1109/IPDPS.2019.00041](https://doi.org/10.1109/IPDPS.2019.00041)

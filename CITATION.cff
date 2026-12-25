@@ -6,7 +6,10 @@ date-released: 2026-12-25
 license: MIT
 type: software
 authors:
-  - name: "The GT-MEM authors"
+  - family-names: "Hamada"
+    given-names: "I."
+    affiliation: "Gene Treat"
+    website: "https://genetreat.health"
 preferred-citation:
   type: conference-paper
   title: "Efficient Architecture-Aware Acceleration of BWA-MEM for Multicore Systems"

@@ -1,0 +1,6 @@
+The GT-MEM authors:
+
+I. Hamada, Gene Treat, https://genetreat.health
+
+GT-MEM is based on bwa-mem3 by Fulcrum Genomics, bwa-mem2 by Intel and Heng Li, and BWA by Heng Li.
+Their copyright notices are in LICENSE and licenses/.
