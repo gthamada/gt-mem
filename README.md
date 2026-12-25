@@ -61,12 +61,12 @@ We have not timed GT-MEM on Intel processors.
 - [Benchmarks and checks](docs/BENCHMARKS.md)
 - [Changelog](CHANGELOG.md)
 
-## Credits and license
+## License
 
-GT-MEM is written by I. Hamada at [Gene Treat](https://genetreat.health). It is an independent project, not made or endorsed by the authors of bwa-mem3, bwa-mem2 or BWA, whose work it is built on. bwa-mem3 is by Fulcrum Genomics; bwa-mem2 is by Intel and Heng Li.
+GT-MEM is written by I. Hamada at [Gene Treat](https://genetreat.health) and released under the [MIT license](LICENSE). It is an independent project based on bwa-mem3, and is not made or endorsed by that project.
 
-GT-MEM is under the [MIT license](LICENSE), like bwa-mem3. The program also includes other open-source components, listed in [NOTICE.txt](NOTICE.txt), with their terms in [licenses](licenses).
+The program includes open-source components. Their copyright notices and terms are in [NOTICE.txt](NOTICE.txt) and [licenses](licenses).
 
-If you use GT-MEM in published work, cite the bwa-mem2 paper, as bwa-mem3 asks, and name GT-MEM and its version (for example, "GT-MEM 2.1.1, I. Hamada, Gene Treat"):
+## Citation
 
-> Vasimuddin Md, Sanchit Misra, Heng Li, Srinivas Aluru. *Efficient Architecture-Aware Acceleration of BWA-MEM for Multicore Systems.* IEEE IPDPS 2019. [doi:10.1109/IPDPS.2019.00041](https://doi.org/10.1109/IPDPS.2019.00041)
+If you use GT-MEM in published work, name its version, for example "GT-MEM 2.1.1, I. Hamada, Gene Treat". The bwa-mem3 project also asks its users to cite [doi:10.1109/IPDPS.2019.00041](https://doi.org/10.1109/IPDPS.2019.00041).

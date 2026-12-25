@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the bwa-mem2 paper below, and name the GT-MEM version you used."
+message: "If you use GT-MEM, please cite it and name the version you used."
 title: "GeneTreat MEM (GT-MEM)"
 version: 2.1.1
 date-released: 2026-12-25
@@ -10,18 +10,3 @@ authors:
     given-names: "I."
     affiliation: "Gene Treat"
     website: "https://genetreat.health"
-preferred-citation:
-  type: conference-paper
-  title: "Efficient Architecture-Aware Acceleration of BWA-MEM for Multicore Systems"
-  authors:
-    - family-names: "Md"
-      given-names: "Vasimuddin"
-    - family-names: "Misra"
-      given-names: "Sanchit"
-    - family-names: "Li"
-      given-names: "Heng"
-    - family-names: "Aluru"
-      given-names: "Srinivas"
-  collection-title: "IEEE International Parallel and Distributed Processing Symposium (IPDPS)"
-  year: 2019
-  doi: 10.1109/IPDPS.2019.00041
