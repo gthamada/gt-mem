@@ -8,7 +8,11 @@
 | Processor | AVX2 and POPCNT (Intel Haswell 2013 or later, AMD Zen or later). AVX-512 is used when present |
 | C library | glibc 2.35 or later, or a RHEL 9 family system. Also zlib (`libz.so.1`), which most systems have |
 | Memory, human genome | About 18 GiB to align with the repeat map at 8 threads, or 9 GiB without it; 19.4 GiB to build the map; about 76 GiB to build an index |
-| Disk, human genome | About 11.3 GB for the index and 9.2 GB for the repeat map |
+| Disk, human genome | About 11.3 GB for the index and 9.2 GB for the repeat map, plus space for your reads and results |
+| Tools | `bash`, `tar`, `gzip`, `sha256sum` and other standard commands. `curl` to download. `samtools` only for sorted BAM files |
+| Rights | No root access. The program itself takes about 20 MB |
+
+**Choosing a machine for human data:** 12 GB of memory is enough to align without the repeat map, 24 GB with it, and about 80 GB to build a new index. These figures leave a little room for the system.
 
 Tested on Ubuntu 22.04, 24.04 and 26.04, Debian 12 and 13, Rocky Linux 9 and AlmaLinux 9.
 
