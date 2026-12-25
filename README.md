@@ -49,6 +49,16 @@ For a human genome, `index` needs about 76 GiB of memory. `repeat-map` took 2 mi
 
 Whole run including loading, 8 threads, AMD EPYC 9J14. Details, full genomes and limits are in [Benchmarks](docs/BENCHMARKS.md).
 
+**Against BWA-MEM2: 6.7x faster in a first short test**
+
+| Aligner (6 million pairs of the HG001 genome) | Time | GT-MEM 2.1.1 is | Peak memory |
+|---|---:|---:|---:|
+| BWA-MEM2 v2.3 | 310.5 s | **6.7x faster** | 18.7 GiB |
+| bwa-mem3 v0.19.0 | 54.2 s | 1.17x faster | 12.2 GiB |
+| **GT-MEM 2.1.1** | **46.3 s** | | 17.7 GiB |
+
+This is one run of each aligner on a small sample, with default settings. A full-genome comparison with BWA-MEM2 is planned, and these figures will be updated.
+
 **Full human genome (HG001): 1.23x faster than bwa-mem3 v0.19.0**
 
 | Aligner | Time | Speed | Peak memory |

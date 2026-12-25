@@ -38,9 +38,23 @@ The first 6 million pairs of the same exome, uncompressed, with [`scripts/compar
 
 **Very small inputs gain nothing.** GT-MEM first loads the 9.2 GB map, which took between 0.7 and 8 s when the file was already in memory, and longer when it wasn't. On 600,000 pairs, both aligners took about 3 s.
 
+## BWA-MEM2, first short test
+
+The first 6 million pairs of the HG001 genome (150 bases), uncompressed. 8 threads, default settings for every aligner, one run each, one after another with nothing else running.
+
+| Aligner | Time | GT-MEM 2.1.1 is | Peak memory |
+|---|---:|---:|---:|
+| BWA-MEM2 v2.3 | 310.5 s | **6.7x faster** | 18.7 GiB |
+| bwa-mem3 v0.19.0 | 54.2 s | 1.17x faster | 12.2 GiB |
+| GT-MEM 2.1.1, map | 46.3 s | | 17.7 GiB |
+
+- **BWA-MEM2 program:** the project's own Linux download for v2.3, using its AVX-512 version. The program reports itself as 2.2.1. The bwa-mem3 build is ours, as described under [How it was measured](#how-it-was-measured).
+- **Alignments:** GT-MEM and bwa-mem3 gave identical records. BWA-MEM2 gave the same number of records, but its output is not identical, and we have not yet compared the alignments one by one.
+- **Limits:** a single run on a small sample. We plan to repeat this on the full genome and will update the figures.
+
 ## Full genome
 
-HG001, 8 threads, `-K 6000000`, one run each.
+HG001, 379 million pairs, 8 threads, `-K 6000000`, one run each.
 
 | Aligner | Time | Speed | Peak memory |
 |---|---:|---:|---:|
