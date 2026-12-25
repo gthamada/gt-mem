@@ -17,7 +17,7 @@ On a 40.9-million-pair human exome with 8 threads, GT-MEM 2.1 took **203 seconds
 | **System** | 64-bit Linux with glibc 2.35 or later (Ubuntu 22.04, Debian 12), or RHEL 9 family (Rocky, AlmaLinux) | The same |
 | **Processor** | Intel or AMD with AVX2 (Intel 2013 or later, AMD Zen or later) | 8 threads or more |
 | **Memory to align** | 12 GB for a human genome, without the repeat map | 24 GB, with the repeat map |
-| **Memory to prepare the reference** | 24 GB for the repeat map | 80 GB if you also need to build the index |
+| **Memory to prepare the reference** | 24 GB for the repeat map | 96 GB if you also need to build the index |
 | **Disk for the reference** | 12 GB for the index | 21 GB for the index and the repeat map, plus space for your reads and results |
 
 Memory is for 8 threads and leaves a little room for the system: GT-MEM itself used 9.1 GiB without the map, 17.6 GiB with it, and 19.4 GiB to build it. Smaller genomes need much less. Mac, ARM and native Windows are not supported.

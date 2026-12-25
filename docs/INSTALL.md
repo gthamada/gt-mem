@@ -12,7 +12,7 @@
 | Tools | `bash`, `tar`, `gzip`, `sha256sum` and other standard commands. `curl` to download. `samtools` only for sorted BAM files |
 | Rights | No root access. The program itself takes about 20 MB |
 
-**Choosing a machine for human data:** 12 GB of memory is enough to align without the repeat map, 24 GB with it, and about 80 GB to build a new index. These figures leave a little room for the system.
+**Choosing a machine for human data:** 12 GB of memory is enough to align without the repeat map, 24 GB with it, and 96 GB to build a new index. These figures leave a little room for the system.
 
 Tested on Ubuntu 22.04, 24.04 and 26.04, Debian 12 and 13, Rocky Linux 9 and AlmaLinux 9.
 
