@@ -15,8 +15,8 @@ On a 40.9-million-pair human exome with 8 threads, GT-MEM 2.1 took **203 seconds
 You need 64-bit Intel or AMD Linux with AVX2, and glibc 2.35 or later, or a RHEL 9 family system (Rocky, AlmaLinux).
 
 ```bash
-curl -LO https://github.com/OWNER/gt-mem/releases/download/v2.1.1/gt-mem-2.1.1-linux-x86_64.tar.gz
-curl -LO https://github.com/OWNER/gt-mem/releases/download/v2.1.1/gt-mem-2.1.1-linux-x86_64.tar.gz.sha256
+curl -LO https://github.com/gthamada/gt-mem/releases/download/v2.1.1/gt-mem-2.1.1-linux-x86_64.tar.gz
+curl -LO https://github.com/gthamada/gt-mem/releases/download/v2.1.1/gt-mem-2.1.1-linux-x86_64.tar.gz.sha256
 sha256sum -c gt-mem-2.1.1-linux-x86_64.tar.gz.sha256
 tar xzf gt-mem-2.1.1-linux-x86_64.tar.gz
 ./gt-mem-2.1.1-linux-x86_64/install.sh

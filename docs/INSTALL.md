@@ -22,8 +22,8 @@ ldd --version | head -n 1
 ## Step 1: download and check
 
 ```bash
-curl -LO https://github.com/OWNER/gt-mem/releases/download/v2.1.1/gt-mem-2.1.1-linux-x86_64.tar.gz
-curl -LO https://github.com/OWNER/gt-mem/releases/download/v2.1.1/gt-mem-2.1.1-linux-x86_64.tar.gz.sha256
+curl -LO https://github.com/gthamada/gt-mem/releases/download/v2.1.1/gt-mem-2.1.1-linux-x86_64.tar.gz
+curl -LO https://github.com/gthamada/gt-mem/releases/download/v2.1.1/gt-mem-2.1.1-linux-x86_64.tar.gz.sha256
 sha256sum -c gt-mem-2.1.1-linux-x86_64.tar.gz.sha256
 ```
 
