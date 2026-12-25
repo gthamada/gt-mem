@@ -39,12 +39,24 @@ For a human genome, `index` needs about 76 GiB of memory. `repeat-map` took 2 mi
 
 Whole run including loading, 8 threads, AMD EPYC 9J14. Details, full genomes and limits are in [Benchmarks](docs/BENCHMARKS.md).
 
-| Aligner (HG001 exome, 40.9M pairs) | Time | Peak memory |
-|---|---:|---:|
-| bwa-mem3 v0.18.0 | 307 s | 12.6 GiB |
-| bwa-mem3 v0.19.0 | 265 s | 12.1 GiB |
-| GT-MEM 2.1 without the repeat map | 251 s | 9.1 GiB |
-| **GT-MEM 2.1 with the repeat map** | **203 s** | **17.6 GiB** |
+**Full human genome (HG001): 1.23x faster than bwa-mem3 v0.19.0**
+
+| Aligner | Time | Speed | Peak memory |
+|---|---:|---:|---:|
+| bwa-mem3 v0.19.0 | 59 min 45 s | 1.00x | 11.2 GiB |
+| **GT-MEM 2.1** | **48 min 31 s** | **1.23x** | **16.8 GiB** |
+| GT-MEM 2.1 with a denser index table | 46 min 54 s | 1.27x | 19.9 GiB |
+
+**Human exome (HG001, 40.9 million pairs): 1.31x faster than bwa-mem3 v0.19.0**
+
+| Aligner | Time | Speed | Peak memory |
+|---|---:|---:|---:|
+| bwa-mem3 v0.18.0 | 307 s | 0.86x | 12.6 GiB |
+| bwa-mem3 v0.19.0 | 265 s | 1.00x | 12.1 GiB |
+| GT-MEM 2.1 without the repeat map | 251 s | 1.06x | 9.1 GiB |
+| **GT-MEM 2.1** | **203 s** | **1.31x** | **17.6 GiB** |
+
+The genome figures are single runs of the 2.1 release candidate, and bwa-mem3 was run earlier, not side by side. The exome figures are means of two or three runs.
 
 We have not timed GT-MEM on Intel processors.
 

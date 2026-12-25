@@ -42,12 +42,14 @@ The first 6 million pairs of the same exome, uncompressed, with [`scripts/compar
 
 HG001, 8 threads, `-K 6000000`, one run each.
 
-| Aligner | Time | Peak memory |
-|---|---:|---:|
-| bwa-mem3 v0.19.0 (run earlier) | 3,585 s | 11.2 GiB |
-| GT-MEM 2.0.0 (run earlier) | 3,439 s | 8.2 GiB |
-| GT-MEM 2.1 candidate, map | 2,911 s | 16.8 GiB |
-| GT-MEM 2.1 candidate, map and denser index table | 2,814 s | 19.9 GiB |
+| Aligner | Time | Speed | Peak memory |
+|---|---:|---:|---:|
+| bwa-mem3 v0.19.0 (run earlier) | 3,585 s | 1.00x | 11.2 GiB |
+| GT-MEM 2.0.0 (run earlier) | 3,439 s | 1.04x | 8.2 GiB |
+| GT-MEM 2.1 candidate, map | 2,911 s | **1.23x** | 16.8 GiB |
+| GT-MEM 2.1 candidate, map and denser index table | 2,814 s | 1.27x | 19.9 GiB |
+
+Speed is bwa-mem3 v0.19.0's time divided by the aligner's time. bwa-mem3 v0.19.0 was run here with its standard index table only, so the last row includes a gain that bwa-mem3 can also get from a denser table.
 
 These are single runs, and the two older rows were not run next to the new ones, so treat the genome figures as less certain than the exome figures. The full genome was run with the release candidate, not with the 2.1.0 package.
 
