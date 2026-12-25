@@ -2,7 +2,7 @@
 
 By **I. Hamada**, [Gene Treat](https://genetreat.health)
 
-A faster short-read aligner for Linux, based on [bwa-mem3](https://github.com/fg-labs/bwa-mem3) v0.19.0. In every test we ran, its alignments were identical to bwa-mem3's.
+A faster short-read aligner for Linux, based on bwa-mem3 v0.19.0. In every test we ran, its alignments were identical to bwa-mem3's.
 
 On a 40.9-million-pair human exome with 8 threads, GT-MEM 2.1 took **203 seconds; bwa-mem3 v0.19.0 took 265**. The price is memory: 17.6 GiB instead of 12.1 GiB.
 
