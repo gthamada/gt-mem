@@ -1,0 +1,101 @@
+# Benchmarks and checks
+
+**In short:** on one server, GT-MEM 2.1 with its repeat map took 24% less time than bwa-mem3 v0.19.0 on an exome and 19% less on a full genome. It used about 5.5 GiB more memory. Every alignment record was identical.
+
+These are our own measurements, on one type of processor. [Repeat them on your data](#repeat-this-yourself) before you rely on them.
+
+## Which version was measured
+
+GT-MEM 2.1.1 contains exactly the same program file as 2.1.0 (SHA-256 `4be901b3…9fced`); only license texts, the version number and the notice changed. The full exome and genome timings are from 2.1.0 and its release candidate, and were not repeated for 2.1.1. The shorter test below was run with 2.1.1.
+
+## Exome
+
+HG001, public run SRR14724483: 40.9 million pairs of 151 bases. ALT-aware GRCh38 index, 8 threads, options `-Y -R`, default batch size. Time is the whole run, including loading.
+
+| Aligner | Time of each run | Mean | Peak memory |
+|---|---|---:|---:|
+| bwa-mem3 v0.18.0 | 308.7, 306.1, 306.2 s | 307.0 s | 12.6 GiB |
+| bwa-mem3 v0.19.0 | 265.4, 264.2, 265.3 s | 265.0 s | 12.1 GiB |
+| bwa-mem3 v0.19.0, denser index table | 250.2, 251.2, 250.3 s | 250.6 s | 15.2 GiB |
+| GT-MEM 2.0.0 | 256.3, 255.9, 256.2 s | 256.1 s | 9.1 GiB |
+| GT-MEM 2.1.0, no map | 251.7, 250.2 s | 251.0 s | 9.1 GiB |
+| **GT-MEM 2.1.0, map** | 203.4, 201.8 s | **202.6 s** | 17.6 GiB |
+| **GT-MEM 2.1.0, map and denser index table** | 199.2, 196.3 s | **197.7 s** | 20.7 GiB |
+
+- The release candidate was a little faster than the 2.1.0 package: 200.7 s with the map and 191.4 s with the denser table as well (three runs each). Most of the difference is loading time: 4 to 8 s in the package's runs, 1 to 2 s in the candidate's.
+- The 2.1.0 package was timed after the other aligners, not in rotation with them. The release candidate was timed in rotation.
+- Building the map is not included. It is done once per index, and took 2 minutes with 8 threads.
+- **Runs left out:** three that overlapped other jobs on the server, and two that started with the files not yet in memory. All five were repeated. With the map not yet in memory, one GT-MEM run took 213 s.
+
+## Shorter test with the 2.1.1 package
+
+The first 6 million pairs of the same exome, uncompressed, with [`scripts/compare.sh`](../scripts/compare.sh), 8 threads, option `-Y`.
+
+| Aligner | Time of each run |
+|---|---:|
+| bwa-mem3 v0.19.0 | 38.4, 38.7 s |
+| GT-MEM 2.1.1, map | 30.5, 30.3 s |
+
+**Very small inputs gain nothing.** GT-MEM first loads the 9.2 GB map, which took between 0.7 and 8 s when the file was already in memory, and longer when it wasn't. On 600,000 pairs, both aligners took about 3 s.
+
+## Full genome
+
+HG001, 8 threads, `-K 6000000`, one run each.
+
+| Aligner | Time | Peak memory |
+|---|---:|---:|
+| bwa-mem3 v0.19.0 (run earlier) | 3,585 s | 11.2 GiB |
+| GT-MEM 2.0.0 (run earlier) | 3,439 s | 8.2 GiB |
+| GT-MEM 2.1 candidate, map | 2,911 s | 16.8 GiB |
+| GT-MEM 2.1 candidate, map and denser index table | 2,814 s | 19.9 GiB |
+
+These are single runs, and the two older rows were not run next to the new ones, so treat the genome figures as less certain than the exome figures. The full genome was run with the release candidate, not with the 2.1.0 package.
+
+## How it was measured
+
+- **Server:** virtual machine with an AMD EPYC 9J14 (Zen 4), 6 cores and 12 threads, 90 GB of memory. AVX-512 in use.
+- **Order:** one aligner at a time, in an order that changed each round, with files read into memory first and no other job running.
+- **Output:** SAM, sent to a program that hashes it, so disk writing is not measured. That program shares the same server.
+- **bwa-mem3 builds:** compiled by us from the unmodified official source, with the same compiler as GT-MEM (clang 19.1.7). They are not the project's own downloads, which may run at a different speed.
+- **Training data:** GT-MEM's build is tuned with HG002 reads (exome and genome). HG001 was not used for tuning.
+- **Denser index table:** `re-sa -u 2`, a feature of bwa-mem3. It is shown for bwa-mem3 too, so that its gain is not credited to GT-MEM.
+
+## Are the alignments the same?
+
+| Check | Result |
+|---|---|
+| Exome above, 82,675,276 records | Identical in all 29 runs, for every aligner in the table |
+| Full HG001 genome, by summary and per-million-record hashes | Identical to bwa-mem3 v0.19.0 (release candidate) |
+| HG002 exome sample | Identical |
+| AVX2 code instead of AVX-512 | Identical on test samples |
+| Repeat map, 3,000,000 random places compared with the index | None wrong |
+| Damaged, truncated or wrong maps, 24 kinds | All refused or caught |
+
+Records are compared in full; header lines are left out, because `@PG` records the command.
+
+bwa-mem3's own tests, on GT-MEM's source and program:
+
+- **Unit tests:** all pass (1,165 cases in the main set).
+- **Regression steps:** 31 of 31 pass on the released program. The shell style check was skipped, because its tools were not installed.
+- **Other test scripts:** 49 of 49 pass on the released program.
+
+## Not tested
+
+- Speed or output on Intel processors, or on any processor without AVX-512 (only the AVX2 code on this AMD server)
+- WSL2
+- Full genomes at larger batch sizes
+- Variant calling with this version. The alignments are identical, so none was run
+
+## Repeat this yourself
+
+[`scripts/compare.sh`](../scripts/compare.sh) times bwa-mem3 and GT-MEM on the same reads and compares every record. For the exome above:
+
+1. Download run SRR14724483 from ENA or SRA (about 5.5 GB).
+2. Prepare a GRCh38 index and its repeat map, as in the [installation guide](INSTALL.md#step-4-prepare-the-reference).
+3. Run the comparison, with nothing else running:
+
+```bash
+MEM_OPTS="-Y" scripts/compare.sh ref.fa SRR14724483_1.fastq.gz SRR14724483_2.fastq.gz 8
+```
+
+Run it more than once, and use bwa-mem3 v0.19.0.

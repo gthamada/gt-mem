@@ -1,0 +1,30 @@
+GeneTreat MEM (GT-MEM) v2.1.1
+Independent Linux x86-64 distribution derived from BWA-MEM3 v0.19.0.
+Engine source commit dbbfb9ec6bbef1c29a5e6109b1dfc0702de4da83 (internal GT-MEM source; this is a binary-only release).
+Upstream https://github.com/fg-labs/bwa-mem3
+
+BWA-MEM3, based on BWA-MEM2
+Copyright (C) 2026 Fulcrum Genomics LLC.
+Copyright (C) 2019 Intel Corporation, Heng Li.
+
+BWA-MEM3 is under the MIT license (licenses/BWA-MEM3.txt), and so are GT-MEM's own
+changes (licenses/GT-MEM.txt). All bundled component notices are in licenses/.
+The distribution version identifies this package. Upstream maintainers
+have not been asked to endorse it. The engine retains upstream SAM
+program metadata (VN:0.19.0). Record the GT-MEM package version separately.
+
+Changes from BWA-MEM3 v0.19.0
+- Paired-end alignment and SAM output use work items that shrink toward the
+  end of each batch (BWA3_PE_GUIDED=0 restores the upstream layout).
+- Repeat map: the repeat-map command stores where the reference repeats, once
+  per index, and mem seeds from it (--repeat-map, BWA3_REPEAT_MAP).
+- A read's chains are filtered before they are built.
+- The gt-mem launcher uses PREFIX.rmap when it exists and turns on upstream's compact index option for mem.
+- Profile-guided build with clang 19.1.7 and full link-time optimization.
+
+Built and tested for research. Not validated for clinical diagnosis.
+Statically linked: LLVM OpenMP runtime 19.1.7, GCC runtime libraries,
+libdeflate, htslib, htscodecs, libsais, mimalloc, zlib-ng, pdqsort, robin_hood,
+klib, kbtree, and parts of BWA by Genome Research Ltd.
+COPYING3 and COPYING.RUNTIME are for the GCC runtime libraries only; their runtime
+exception lets this program be distributed under its own licenses.

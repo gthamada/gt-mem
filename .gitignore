@@ -1,0 +1,6 @@
+*.tar.gz
+*.rmap
+*.sam
+*.bam
+*.fq.gz
+*.fastq.gz
