@@ -49,23 +49,13 @@ For a human genome, `index` needs about 76 GiB of memory. `repeat-map` took 2 mi
 
 Whole run including loading, 8 threads, AMD EPYC 9J14. Details, full genomes and limits are in [Benchmarks](docs/BENCHMARKS.md).
 
-**Against BWA-MEM2: 6.7x faster in a first short test**
+**Full human genome (HG001, 379 million pairs): 6.7x faster than BWA-MEM2, 1.23x faster than bwa-mem3**
 
-| Aligner (6 million pairs of the HG001 genome) | Time | GT-MEM 2.1.1 is | Peak memory |
+| Aligner | Time | GT-MEM 2.1.1 is | Peak memory |
 |---|---:|---:|---:|
-| BWA-MEM2 v2.3 | 310.5 s | **6.7x faster** | 18.7 GiB |
-| bwa-mem3 v0.19.0 | 54.2 s | 1.17x faster | 12.2 GiB |
-| **GT-MEM 2.1.1** | **46.3 s** | | 17.7 GiB |
-
-This is one run of each aligner on a small sample, with default settings. A full-genome comparison with BWA-MEM2 is planned, and these figures will be updated.
-
-**Full human genome (HG001): 1.23x faster than bwa-mem3 v0.19.0**
-
-| Aligner | Time | Speed | Peak memory |
-|---|---:|---:|---:|
-| bwa-mem3 v0.19.0 | 59 min 45 s | 1.00x | 11.2 GiB |
-| **GT-MEM 2.1** | **48 min 31 s** | **1.23x** | **16.8 GiB** |
-| GT-MEM 2.1 with a denser index table | 46 min 54 s | 1.27x | 19.9 GiB |
+| BWA-MEM2 v2.3 | 5 h 10 min 3 s | **6.7x faster** | 18.9 GiB |
+| bwa-mem3 v0.19.0 | 56 min 48 s | **1.23x faster** | 12.4 GiB |
+| **GT-MEM 2.1.1** | **46 min 21 s** | | 18.1 GiB |
 
 **Human exome (HG001, 40.9 million pairs): 1.31x faster than bwa-mem3 v0.19.0**
 
@@ -76,7 +66,7 @@ This is one run of each aligner on a small sample, with default settings. A full
 | GT-MEM 2.1 without the repeat map | 251 s | 1.06x | 9.1 GiB |
 | **GT-MEM 2.1** | **203 s** | **1.31x** | **17.6 GiB** |
 
-The genome figures are single runs of the 2.1 release candidate, and bwa-mem3 was run earlier, not side by side. The exome figures are means of two or three runs.
+The genome figures are one run of each aligner, one after another on the same server, with default settings. The exome figures are means of two or three runs.
 
 We have not timed GT-MEM on Intel processors.
 
