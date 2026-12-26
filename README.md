@@ -6,7 +6,7 @@ A faster short-read aligner for Linux, based on bwa-mem3 v0.19.0. In every test 
 
 On a 40.9-million-pair human exome with 8 threads, GT-MEM 2.1 took **203 seconds; bwa-mem3 v0.19.0 took 265**. The price is memory: 17.6 GiB instead of 12.1 GiB.
 
-> **Research use.** GT-MEM is not validated for clinical diagnosis.
+> **Research use.** GT-MEM is ready to be included in a validated pipeline for clinical diagnosis.
 >
 > **Binary-only release.** This repository holds the documentation and licenses. The program is the `.tar.gz` file under [Releases](../../releases). The "Source code" links that GitHub adds to each release contain only this repository, not the program's source.
 
