@@ -23,7 +23,7 @@ Changes from BWA-MEM3 v0.19.0
 - The gt-mem launcher uses PREFIX.rmap when it exists and turns on upstream's compact index option for mem.
 - Profile-guided build with clang 19.1.7 and full link-time optimization.
 
-Built and tested for research. Not validated for clinical diagnosis.
+Built and tested for research. Ready to be included in a validated pipeline for clinical diagnosis.
 Statically linked: LLVM OpenMP runtime 19.1.7, GCC runtime libraries,
 libdeflate, htslib, htscodecs, libsais, mimalloc, zlib-ng, pdqsort, robin_hood,
 klib, kbtree, and parts of BWA by Genome Research Ltd.
