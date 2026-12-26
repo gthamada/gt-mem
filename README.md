@@ -16,8 +16,8 @@ On a 40.9-million-pair human exome with 8 threads, GT-MEM 2.1 took **203 seconds
 |---|---|---|
 | **System** | 64-bit Linux with glibc 2.35 or later (Ubuntu 22.04, Debian 12), or RHEL 9 family (Rocky, AlmaLinux) | The same |
 | **Processor** | Intel or AMD with AVX2 (Intel 2013 or later, AMD Zen or later) | 8 threads or more |
-| **Memory to align** | 12 GB for a human genome, without the repeat map | 24 GB, with the repeat map |
-| **Memory to prepare the reference** | 24 GB for the repeat map | 96 GB if you also need to build the index |
+| **Memory to align** | 12 GB for a human genome without the repeat map, 16 GB with the [small map](docs/HG38.md) | 24 GB, with the full repeat map |
+| **Memory to prepare the reference** | None extra for hg38: [download it ready-made](docs/HG38.md) | 24 GB to build the repeat map, 96 GB to build the index |
 | **Disk for the reference** | 12 GB for the index | 21 GB for the index and the repeat map, plus space for your reads and results |
 
 Memory is for 8 threads and leaves a little room for the system: GT-MEM itself used 9.1 GiB without the map, 17.6 GiB with it, and 19.4 GiB to build it. Smaller genomes need much less. Mac, ARM and native Windows are not supported.
@@ -42,6 +42,8 @@ gt-mem index -t 8 ref.fa                                   # once per reference;
 gt-mem repeat-map -t 8 ref.fa                              # once per index: makes the aligner fast
 gt-mem mem -t 8 ref.fa R1.fq.gz R2.fq.gz > out.sam         # align; finds the repeat map by itself
 ```
+
+**Not enough memory to build the hg38 files?** [Download them ready-made](docs/HG38.md), for computers with 12, 16 or 24 GB.
 
 For a human genome, `index` needs about 76 GiB of memory. `repeat-map` took 2 minutes and 19.4 GiB here, and writes a 9.2 GB file. See the [usage guide](docs/USAGE.md) for sorted BAM output, read groups and lower-memory settings.
 
@@ -80,6 +82,7 @@ We have not timed GT-MEM on Intel processors.
 
 - [Installation](docs/INSTALL.md)
 - [Usage](docs/USAGE.md)
+- [Ready-made hg38 files and choosing by memory](docs/HG38.md)
 - [Benchmarks and checks](docs/BENCHMARKS.md)
 - [Changelog](CHANGELOG.md)
 

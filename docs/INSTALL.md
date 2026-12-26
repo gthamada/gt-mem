@@ -62,6 +62,8 @@ The first line of the version output should be `GeneTreat MEM (GT-MEM) v2.1.1`.
 
 ## Step 4: prepare the reference
 
+**Using hg38, or short of memory?** [Download the index and repeat map ready-made](HG38.md), then go to [Usage](USAGE.md).
+
 **Do you already have a bwa-mem3 index?** Use it and go to the repeat map. We tested an index used with bwa-mem3 v0.18.0.
 
 **No index yet?** Build one, once per reference:

@@ -52,7 +52,10 @@ Alignments are the same with all of these. Memory is for GRCh38 at 8 threads.
 |---|---:|---|
 | Repeat map (default when `ref.fa.rmap` exists) | 17.6 GiB | Fast |
 | Repeat map and denser index table | 20.7 GiB | A little faster |
+| Small map: build it with `repeat-map --no-pairs` | 13.2 GiB | Between the full map and no map |
 | No map: `BWA3_REPEAT_MAP=off` | 9.1 GiB | Slower |
+
+[Which setup fits your computer?](HG38.md) has timings and ready-made hg38 files.
 
 ```bash
 BWA3_REPEAT_MAP=off gt-mem mem -t 8 ref.fa R1.fq.gz R2.fq.gz > out.sam
