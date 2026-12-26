@@ -49,7 +49,7 @@ HG001, 379 million pairs of 150 bases, gzip-compressed. GRCh38 index without ALT
 | **GT-MEM 2.1.1, map** | **2,781 s (46 min)** | | 18.1 GiB |
 
 - **BWA-MEM2 program:** the project's own Linux download for v2.3, using its AVX-512 version. The program reports itself as 2.2.1. The bwa-mem3 build is ours, as described under [How it was measured](#how-it-was-measured).
-- **Alignments:** GT-MEM and bwa-mem3 gave identical records, 761,867,719 each. BWA-MEM2 gave the same number of records, but its output is not identical, and we have not compared the alignments one by one.
+- **Alignments:** GT-MEM and bwa-mem3 gave identical records, 761,867,719 each. BWA-MEM2 gave the same number of records. Its files differ because GT-MEM and bwa-mem3 add two tags to each record. On the first 6 million pairs we compared every record, and [the alignments are the same](#are-the-alignments-the-same). We have not compared the full genome record by record with BWA-MEM2.
 - **Limits:** a single run of each aligner on one server.
 
 ### First 6 million pairs of the same genome
@@ -90,6 +90,7 @@ Speed is bwa-mem3 v0.19.0's time divided by the aligner's time. The first two ro
 |---|---|
 | Exome above, 82,675,276 records | Identical in all 29 runs, for every aligner in the table |
 | Full HG001 genome, by summary and per-million-record hashes | Identical to bwa-mem3 v0.19.0 (2.1.1, and the release candidate) |
+| BWA-MEM2 v2.3, first 6 million pairs of the HG001 genome, 12,059,292 records | Same alignments. All 11 standard columns and every tag that BWA-MEM2 writes are identical. GT-MEM and bwa-mem3 add the tags `MQ` (the mate's mapping quality) and `HN` (number of hits) |
 | HG002 exome sample | Identical |
 | AVX2 code instead of AVX-512 | Identical on test samples |
 | Repeat map, 3,000,000 random places compared with the index | None wrong |
