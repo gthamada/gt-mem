@@ -38,6 +38,37 @@ The first 6 million pairs of the same exome, uncompressed, with [`scripts/compar
 
 **Very small inputs gain nothing.** GT-MEM first loads the 9.2 GB map, which took between 0.7 and 8 s when the file was already in memory, and longer when it wasn't. On 600,000 pairs, both aligners took about 3 s.
 
+## Variant calling: a whole exome pipeline
+
+The same exome through a complete germline pipeline, once with bwa-mem3 v0.18.0 and once with GT-MEM 2.1.1 (with the repeat map) in its place. Nothing else was changed. 12 threads, one run each on 31 December 2026, no other job running. The pipeline sorts and marks duplicates with samtools 1.21, recalibrates and calls variants with GATK 4.7.0.0 HaplotypeCaller, applies hard filters, annotates with VEP, and looks for copy number and structural changes with CNVkit and Manta.
+
+**Every result was the same:**
+
+| Result | bwa-mem3 v0.18.0 and GT-MEM 2.1.1 |
+|---|---|
+| Final alignments, all 82,675,279 records with every tag | Identical |
+| Small variants, 82,225, with genotypes, qualities and filters | Identical |
+| gVCF, annotations and variant classification | Identical |
+| Copy number and structural variants | Identical |
+
+Accuracy was therefore the same too. Against Genome in a Bottle v4.2.1, in confident target regions covered at least 20 times:
+
+| Variant type | Recall | Precision |
+|---|---:|---:|
+| SNPs | 97.48% | 98.59% |
+| Insertions and deletions | 96.26% | 91.46% |
+
+These numbers describe this pipeline and this exome, not the aligner alone.
+
+| Time | bwa-mem3 v0.18.0 | GT-MEM 2.1.1 |
+|---|---:|---:|
+| Alignment step, with sorting and indexing | 420 s | **329 s** |
+| Whole pipeline | 46 min 27 s | 45 min 28 s |
+
+The alignment step is only a small part of this pipeline, so the whole run gains about a minute.
+
+**Keep the batch size fixed.** An earlier run of the same pipeline with bwa-mem3 and 8 threads differed from both of these runs in 3 of about 82,000 variants, and slightly in some quality scores. The default batch size follows the number of threads, with either aligner. Add `-K 100000000` to get the same alignments whatever `-t` you use. We checked this on 6 million exome pairs: 8 and 12 threads gave different output by default, and identical output with `-K 100000000`.
+
 ## Full genome with ALT contigs
 
 HG001, 379 million pairs of 150 bases, gzip-compressed. ALT-aware GRCh38 index (3,171 ALT sequences in the `.alt` file), 8 threads, default settings for every aligner. One run each on 30 and 31 December 2026, one after another with no other job running.
@@ -118,6 +149,7 @@ Speed is bwa-mem3 v0.19.0's time divided by the aligner's time. The first two ro
 | Original BWA-MEM (bwa 0.7.19), full HG001 genome with ALT contigs, 379,067,602 pairs | Same alignments. Everything except the added tag `HN` is identical |
 | Full HG001 genome with ALT contigs, 768,580,603 records | Identical to bwa-mem3 v0.19.0 |
 | BWA-MEM2 v2.3, first 6 million pairs of the HG001 genome, 12,059,292 records | Same alignments. All 11 standard columns and every tag that BWA-MEM2 writes are identical. GT-MEM and bwa-mem3 add the tags `MQ` (the mate's mapping quality) and `HN` (number of hits) |
+| Variants from a complete exome pipeline, compared with bwa-mem3 v0.18.0 | [Identical](#variant-calling-a-whole-exome-pipeline) |
 | HG002 exome sample | Identical |
 | AVX2 code instead of AVX-512 | Identical on test samples |
 | Repeat map, 3,000,000 random places compared with the index | None wrong |
@@ -135,7 +167,7 @@ bwa-mem3's own tests, on GT-MEM's source and program:
 
 - Speed or output on Intel processors, or on any processor without AVX-512 (only the AVX2 code on this AMD server)
 - WSL2
-- Variant calling with this version. The alignments are identical, so none was run
+- Variant calling on a full genome, on samples other than HG001, or with callers other than the ones above
 
 ## Repeat this yourself
 

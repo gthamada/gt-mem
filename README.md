@@ -80,6 +80,8 @@ All three gave the same alignments for every read pair.
 
 The genome figures in each table are one run of each aligner, one after another on the same server, with default settings. The exome figures are means of two or three runs.
 
+**Same variants:** in a complete exome pipeline (GATK), replacing bwa-mem3 v0.18.0 with GT-MEM gave [identical alignments and variants](docs/BENCHMARKS.md#variant-calling-a-whole-exome-pipeline).
+
 We have not timed GT-MEM on Intel processors.
 
 ## What is different from bwa-mem3
