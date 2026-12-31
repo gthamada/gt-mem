@@ -1,12 +1,12 @@
 # Benchmarks and checks
 
-**In short:** on one server, GT-MEM 2.1 with its repeat map took 24% less time than bwa-mem3 v0.19.0 on an exome and 18% less on a full genome. It used about 5.5 GiB more memory. Every alignment record was identical. On the full genome it was 6.7 times faster than BWA-MEM2 v2.3.
+**In short:** on one server, GT-MEM 2.1 with its repeat map took 24% less time than bwa-mem3 v0.19.0 on an exome and 17 to 18% less on a full genome. It used about 5.5 GiB more memory. Every alignment record was identical. On the full genome it was 6.7 times faster than BWA-MEM2 v2.3 and, with ALT contigs, 13.8 times faster than the original BWA-MEM (bwa 0.7.19).
 
 These are our own measurements, on one type of processor. [Repeat them on your data](#repeat-this-yourself) before you rely on them.
 
 ## Which version was measured
 
-GT-MEM 2.1.1 contains exactly the same program file as 2.1.0 (SHA-256 `4be901b3…9fced`); only license texts, the version number and the notice changed. The main full-genome comparison and the shorter tests were run with 2.1.1. The full exome timings and the earlier genome runs are from 2.1.0 and its release candidate.
+GT-MEM 2.1.1 contains exactly the same program file as 2.1.0 (SHA-256 `4be901b3…9fced`); only license texts, the version number and the notice changed. The two main full-genome comparisons and the shorter tests were run with 2.1.1. The full exome timings and the earlier genome runs are from 2.1.0 and its release candidate.
 
 ## Exome
 
@@ -38,7 +38,32 @@ The first 6 million pairs of the same exome, uncompressed, with [`scripts/compar
 
 **Very small inputs gain nothing.** GT-MEM first loads the 9.2 GB map, which took between 0.7 and 8 s when the file was already in memory, and longer when it wasn't. On 600,000 pairs, both aligners took about 3 s.
 
-## Full genome
+## Full genome with ALT contigs
+
+HG001, 379 million pairs of 150 bases, gzip-compressed. ALT-aware GRCh38 index (3,171 ALT sequences in the `.alt` file), 8 threads, default settings for every aligner. One run each on 30 and 31 December 2026, one after another with no other job running.
+
+| Aligner | Time | GT-MEM 2.1.1 is | Peak memory |
+|---|---:|---:|---:|
+| BWA-MEM (bwa 0.7.19) | 40,135 s (11 h 9 min) | **13.8x faster** | 6.5 GiB |
+| bwa-mem3 v0.19.0 | 3,508 s (58 min) | **1.21x faster** | 12.5 GiB |
+| **GT-MEM 2.1.1, map** | **2,903 s (48 min)** | | 18.1 GiB |
+
+- **Alignments:** the same for all 379,067,602 pairs, 768,580,603 records from each aligner. GT-MEM's and bwa-mem3's records are identical. The only difference from BWA-MEM is the tag `HN` (number of hits), which GT-MEM and bwa-mem3 add. The outputs were compared through a 64-bit fingerprint of each pair's records, covering all columns and all other tags.
+- **BWA-MEM program:** compiled by us from the official 0.7.19 source with GCC 11.5 and its own build settings. It used its own index, made with `bwa index`. Built with GCC 15's defaults, bwa 0.7.19 crashed here; adding `-std=gnu11` also fixed it, with the same output and speed.
+- **ALT handling:** this is the aligners' own ALT-aware mode. The separate `bwa-postalt.js` step was not run.
+- **Limits:** a single run of each aligner on one server.
+
+### First 6 million pairs, with ALT contigs
+
+Uncompressed, same settings. All three gave the same alignments, 12,165,282 records.
+
+| Aligner | Time of each run | GT-MEM 2.1.1 is | Peak memory |
+|---|---:|---:|---:|
+| BWA-MEM (bwa 0.7.19) | 637.5 s | 13.5x faster | 6.4 GiB |
+| bwa-mem3 v0.19.0 | 56.1, 56.0 s | 1.19x faster | 12.2 GiB |
+| GT-MEM 2.1.1, map | 47.2, 47.3 s | | 17.8 GiB |
+
+## Full genome without ALT information
 
 HG001, 379 million pairs of 150 bases, gzip-compressed. GRCh38 index without ALT information, 8 threads, default settings for every aligner. One run each on 26 December 2026, one after another with no other job running.
 
@@ -90,6 +115,8 @@ Speed is bwa-mem3 v0.19.0's time divided by the aligner's time. The first two ro
 |---|---|
 | Exome above, 82,675,276 records | Identical in all 29 runs, for every aligner in the table |
 | Full HG001 genome, by summary and per-million-record hashes | Identical to bwa-mem3 v0.19.0 (2.1.1, and the release candidate) |
+| Original BWA-MEM (bwa 0.7.19), full HG001 genome with ALT contigs, 379,067,602 pairs | Same alignments. Everything except the added tag `HN` is identical |
+| Full HG001 genome with ALT contigs, 768,580,603 records | Identical to bwa-mem3 v0.19.0 |
 | BWA-MEM2 v2.3, first 6 million pairs of the HG001 genome, 12,059,292 records | Same alignments. All 11 standard columns and every tag that BWA-MEM2 writes are identical. GT-MEM and bwa-mem3 add the tags `MQ` (the mate's mapping quality) and `HN` (number of hits) |
 | HG002 exome sample | Identical |
 | AVX2 code instead of AVX-512 | Identical on test samples |

@@ -2,7 +2,7 @@
 
 By **I. Hamada**, [Gene Treat](https://genetreat.health)
 
-A faster short-read aligner for Linux, based on bwa-mem3 v0.19.0. In every test we ran, its alignments were identical to bwa-mem3's. On 6 million genome read pairs, they were also the same as BWA-MEM2's.
+A faster short-read aligner for Linux, based on bwa-mem3 v0.19.0. In every test we ran, its alignments were identical to bwa-mem3's. They were also the same as the original BWA-MEM's on a full human genome with ALT contigs, and the same as BWA-MEM2's on 6 million genome read pairs.
 
 On a 40.9-million-pair human exome with 8 threads, GT-MEM 2.1 took **203 seconds; bwa-mem3 v0.19.0 took 265**. The price is memory: 17.6 GiB instead of 12.1 GiB.
 
@@ -51,7 +51,17 @@ For a human genome, `index` needs about 76 GiB of memory. `repeat-map` took 2 mi
 
 Whole run including loading, 8 threads, AMD EPYC 9J14. Details, full genomes and limits are in [Benchmarks](docs/BENCHMARKS.md).
 
-**Full human genome (HG001, 379 million pairs): 6.7x faster than BWA-MEM2, 1.23x faster than bwa-mem3**
+**Full human genome with ALT contigs (HG001, 379 million pairs): 13.8x faster than the original BWA-MEM, 1.21x faster than bwa-mem3**
+
+| Aligner | Time | GT-MEM 2.1.1 is | Peak memory |
+|---|---:|---:|---:|
+| BWA-MEM (bwa 0.7.19) | 11 h 8 min 55 s | **13.8x faster** | 6.5 GiB |
+| bwa-mem3 v0.19.0 | 58 min 28 s | **1.21x faster** | 12.5 GiB |
+| **GT-MEM 2.1.1** | **48 min 23 s** | | 18.1 GiB |
+
+All three gave the same alignments for every read pair.
+
+**The same genome without ALT information: 6.7x faster than BWA-MEM2, 1.23x faster than bwa-mem3**
 
 | Aligner | Time | GT-MEM 2.1.1 is | Peak memory |
 |---|---:|---:|---:|
@@ -68,7 +78,7 @@ Whole run including loading, 8 threads, AMD EPYC 9J14. Details, full genomes and
 | GT-MEM 2.1 without the repeat map | 251 s | 1.06x | 9.1 GiB |
 | **GT-MEM 2.1** | **203 s** | **1.31x** | **17.6 GiB** |
 
-The genome figures are one run of each aligner, one after another on the same server, with default settings. The exome figures are means of two or three runs.
+The genome figures in each table are one run of each aligner, one after another on the same server, with default settings. The exome figures are means of two or three runs.
 
 We have not timed GT-MEM on Intel processors.
 
