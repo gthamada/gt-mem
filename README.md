@@ -35,6 +35,16 @@ export PATH="$HOME/.local/opt/gt-mem/current/bin:$PATH"
 
 The installer needs no root access and runs a self-test. See the [installation guide](docs/INSTALL.md) for requirements, upgrades, rollback and removal.
 
+### Or with Docker
+
+```bash
+git clone https://github.com/gthamada/gt-mem.git
+cd gt-mem
+docker build -f docker/Dockerfile -t gt-mem:2.1.1 .
+```
+
+The image also holds samtools. In our test it gave identical alignments at the same speed. See the [Docker guide](docs/DOCKER.md) for running it.
+
 ## Use
 
 ```bash
@@ -93,6 +103,7 @@ We have not timed GT-MEM on Intel processors.
 ## Documentation
 
 - [Installation](docs/INSTALL.md)
+- [Docker](docs/DOCKER.md)
 - [Usage](docs/USAGE.md)
 - [Ready-made hg38 files and choosing by memory](docs/HG38.md)
 - [Benchmarks and checks](docs/BENCHMARKS.md)

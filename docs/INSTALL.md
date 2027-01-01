@@ -1,5 +1,7 @@
 # Installing GT-MEM
 
+To run it in a container instead, see the [Docker guide](DOCKER.md).
+
 ## Requirements
 
 | | Needed |
